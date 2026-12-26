@@ -42,7 +42,7 @@ const Settings: React.FC = () => {
             className="app-nodrag"
             title={t('settings.links.github')}
             onPress={() => {
-              window.open('https://github.com/mihomo-party-org/mihomo-party')
+              window.open('https://github.com/liuran001/clash-party')
             }}
           >
             <IoLogoGithub className="text-lg" />

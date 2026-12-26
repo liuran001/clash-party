@@ -410,7 +410,7 @@ export async function removeSmartOverride(): Promise<void> {
  * 根据应用配置管理 Smart 覆写
  */
 export async function manageSmartOverride(): Promise<void> {
-  const { enableSmartCore = true, enableSmartOverride = true, core } = await getAppConfig()
+  const { enableSmartCore = true, enableSmartOverride = false, core } = await getAppConfig()
 
   if (enableSmartCore && enableSmartOverride && core === 'mihomo-smart') {
     await createSmartOverride()

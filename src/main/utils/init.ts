@@ -27,6 +27,7 @@ import {
   DEFAULT_MIHOMO_SKIP_AUTH_PREFIXES,
   getDefaultMihomoTunDevice
 } from '../../shared/appConfig'
+import { SHARED_CONFIG_OVERRIDE, SHARED_CONFIG_SCRIPT } from '../config/sharedConfigOverride'
 import { stringify } from './yaml'
 import {
   defaultConfig,
@@ -44,6 +45,7 @@ import {
   mihomoWorkDir,
   overrideConfigPath,
   overrideDir,
+  overridePath,
   profileConfigPath,
   profilePath,
   profilesDir,
@@ -164,6 +166,12 @@ async function initConfig(): Promise<void> {
     }
     // Local profiles are stored as regular Mihomo YAML under profiles/.
   ]
+
+  // 先写脚本再写列表：列表已存在时说明不是首次安装，不动用户的覆写
+  if (!existsSync(overrideConfigPath())) {
+    const { id, ext } = SHARED_CONFIG_OVERRIDE
+    await atomicWriteFile(overridePath(id, ext), SHARED_CONFIG_SCRIPT)
+  }
 
   await Promise.all(
     configs.map(async (config) => {

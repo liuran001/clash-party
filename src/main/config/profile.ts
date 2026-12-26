@@ -28,6 +28,7 @@ import {
 } from '../utils/dirs'
 import { createLogger } from '../utils/logger'
 import { atomicWriteFile } from '../utils/safeFile'
+import { resolveAuthorization, resolveGitHubSource } from '../utils/githubSource'
 import { isHttpUrl } from '../utils/url'
 import { isLocalProfile, type LocalSubscriptionOptions } from '../../shared/local-config'
 import { findProfileSource } from '../../shared/profile-source'
@@ -557,8 +558,9 @@ function buildSubStoreUrl(
 }
 
 async function fetchAndValidateSubscription(options: FetchOptions): Promise<FetchResult> {
-  const { url, useProxy, mixedPort, userAgent, authToken, timeout, substore, maxAliasCount } =
-    options
+  const { useProxy, mixedPort, userAgent, timeout, substore, maxAliasCount } = options
+  const url = resolveGitHubSource(options.url)
+  const authToken = resolveAuthorization(url, options.authToken)
   const redactedUrl = redactSubscriptionUrl(url)
   const fetchMode = substore ? 'substore' : useProxy ? 'proxy' : 'direct'
 
@@ -826,8 +828,9 @@ export async function getProfileImportInfo(
     'User-Agent': item.userAgent || userAgent || `mihomo.party/v${app.getVersion()} (clash.meta)`,
     'Accept-Encoding': 'identity'
   }
-  if (item.authToken) headers.Authorization = item.authToken
-  let requestUrl = item.url
+  let requestUrl = resolveGitHubSource(item.url)
+  const authorization = resolveAuthorization(requestUrl, item.authToken)
+  if (authorization) headers.Authorization = authorization
   let proxy:
     | {
         protocol: 'http'

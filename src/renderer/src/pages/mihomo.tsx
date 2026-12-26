@@ -102,8 +102,8 @@ const Mihomo: React.FC = () => {
   const {
     core = 'mihomo',
     specificVersion,
-    enableSmartCore = false,
-    enableSmartOverride = true,
+    enableSmartCore = true,
+    enableSmartOverride = false,
     smartCoreUseLightGBM = false,
     smartCoreCollectData = false,
     smartCollectorSize = 100,

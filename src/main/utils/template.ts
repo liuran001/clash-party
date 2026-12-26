@@ -16,6 +16,7 @@ import {
   getDefaultMihomoTunDevice,
   DEFAULT_USE_NAMESERVER_POLICY
 } from '../../shared/appConfig'
+import { SHARED_CONFIG_OVERRIDE } from '../config/sharedConfigOverride'
 
 export const defaultConfig: IAppConfig = {
   mcpEnabled: false,
@@ -23,9 +24,9 @@ export const defaultConfig: IAppConfig = {
   mcpAutoApprove: false,
   mcpPort: 28765,
   mcpToken: '',
-  core: 'mihomo',
-  enableSmartCore: false,
-  enableSmartOverride: true,
+  core: 'mihomo-smart',
+  enableSmartCore: true,
+  enableSmartOverride: false,
   smartCoreUseLightGBM: false,
   smartCoreCollectData: false,
   silentStart: false,
@@ -145,7 +146,7 @@ export const defaultProfileConfig: IProfileConfig = {
 }
 
 export const defaultOverrideConfig: IOverrideConfig = {
-  items: []
+  items: [{ ...SHARED_CONFIG_OVERRIDE, updated: Date.now() }]
 }
 
 export const defaultProfile: Partial<IMihomoConfig> = {

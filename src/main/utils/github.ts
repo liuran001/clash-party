@@ -14,6 +14,7 @@ import { createGunzip } from 'zlib'
 import AdmZip from 'adm-zip'
 import { stopCore } from '../core/manager'
 import { getAppConfig } from '../config'
+import { CORE_REPO } from '../../shared/fork'
 import { specificCoreDir } from './dirs'
 import * as chromeRequest from './chromeRequest'
 import { createLogger } from './logger'
@@ -22,7 +23,7 @@ const log = createLogger('GitHub')
 
 const GITHUB_PROXIES = [
   'https://gh-proxy.org',
-  'https://ghfast.top',
+  'https://gh-proxy.com',
   'https://down.clashparty.org',
   'https://download.mihomo.party'
 ]
@@ -194,7 +195,7 @@ export async function installMihomoCore(version: string): Promise<void> {
 
     const isWin = plat === 'win32'
     const urlExt = isWin ? 'zip' : 'gz'
-    const downloadURL = `https://github.com/MetaCubeX/mihomo/releases/download/${version}/${name}-${version}.${urlExt}`
+    const downloadURL = `https://github.com/${CORE_REPO.owner}/${CORE_REPO.name}/releases/download/${version}/${name}-${version}.${urlExt}`
 
     const coreDir = specificCoreDir()
     mkdirSync(coreDir, { recursive: true })

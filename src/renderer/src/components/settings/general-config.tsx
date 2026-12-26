@@ -50,7 +50,7 @@ const rasterTrayIconPattern = /\.(png|jpe?g|webp)$/i
 const macTrayIconPattern = /\.(ico|icns)$/i
 const GITHUB_PROXY_BUILTINS = [
   'https://gh-proxy.org',
-  'https://ghfast.top',
+  'https://gh-proxy.com',
   'https://down.clashparty.org',
   'https://download.mihomo.party'
 ]
@@ -369,7 +369,7 @@ const GeneralConfig: React.FC = () => {
             <SelectItem key="direct">{t('settings.githubProxy.direct')}</SelectItem>
             <SelectItem key="custom">{t('settings.githubProxy.custom')}</SelectItem>
             <SelectItem key="https://gh-proxy.org">gh-proxy.org</SelectItem>
-            <SelectItem key="https://ghfast.top">ghfast.top</SelectItem>
+            <SelectItem key="https://gh-proxy.com">gh-proxy.com</SelectItem>
             <SelectItem key="https://down.clashparty.org">down.clashparty.org</SelectItem>
             <SelectItem key="https://download.mihomo.party">download.mihomo.party</SelectItem>
           </Select>

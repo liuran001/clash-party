@@ -4,6 +4,7 @@ import { readFile } from 'fs/promises'
 import { app, ipcMain } from 'electron'
 import i18next from 'i18next'
 import type { McpAgent } from '../../shared/mcp-agents'
+import { CORE_REPO } from '../../shared/fork'
 import {
   mihomoChangeProxy,
   mihomoCloseAllConnections,
@@ -213,16 +214,18 @@ function registerHandlers(handlers: Record<string, AsyncFn | SyncFn>, async = tr
 async function fetchMihomoTags(
   forceRefresh = false
 ): Promise<{ name: string; zipball_url: string; tarball_url: string }[]> {
-  return await getGitHubTags('MetaCubeX', 'mihomo', forceRefresh)
+  const tags = await getGitHubTags(CORE_REPO.owner, CORE_REPO.name, forceRefresh)
+  // Prerelease-Alpha 这类滚动标签的文件名不含标签名，不能按版本下载
+  return tags.filter((tag) => /^v\d/.test(tag.name))
 }
 
 async function installSpecificMihomoCore(version: string): Promise<void> {
-  clearVersionCache('MetaCubeX', 'mihomo')
+  clearVersionCache(CORE_REPO.owner, CORE_REPO.name)
   return await installMihomoCore(version)
 }
 
 async function clearMihomoVersionCache(): Promise<void> {
-  clearVersionCache('MetaCubeX', 'mihomo')
+  clearVersionCache(CORE_REPO.owner, CORE_REPO.name)
 }
 
 async function getRuleStr(id: string): Promise<string> {

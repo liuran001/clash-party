@@ -60,17 +60,17 @@ async function getLatestAlphaVersion() {
 
 /* ======= mihomo smart ======= */
 const MIHOMO_SMART_VERSION_URL =
-  'https://github.com/vernesong/mihomo/releases/download/Prerelease-Alpha/version.txt'
-const MIHOMO_SMART_URL_PREFIX = `https://github.com/vernesong/mihomo/releases/download/Prerelease-Alpha`
+  'https://github.com/liuran001/mihomo/releases/latest/download/version.txt'
+const MIHOMO_SMART_URL_PREFIX = `https://github.com/liuran001/mihomo/releases/download`
 let MIHOMO_SMART_VERSION
 
 const MIHOMO_SMART_MAP = {
-  'win32-x64': 'mihomo-windows-amd64-v2-go120',
-  'win32-ia32': 'mihomo-windows-386-go120',
+  'win32-x64': 'mihomo-windows-amd64-compatible',
+  'win32-ia32': 'mihomo-windows-386',
   'win32-arm64': 'mihomo-windows-arm64',
-  'darwin-x64': 'mihomo-darwin-amd64-v2-go120',
+  'darwin-x64': 'mihomo-darwin-amd64-compatible',
   'darwin-arm64': 'mihomo-darwin-arm64',
-  'linux-x64': 'mihomo-linux-amd64-v2-go120',
+  'linux-x64': 'mihomo-linux-amd64-compatible',
   'linux-arm64': 'mihomo-linux-arm64'
 }
 
@@ -175,7 +175,7 @@ function mihomoSmart() {
   const name = MIHOMO_SMART_MAP[`${platform}-${arch}`]
   const isWin = platform === 'win32'
   const urlExt = isWin ? 'zip' : 'gz'
-  const downloadURL = `${MIHOMO_SMART_URL_PREFIX}/${name}-${MIHOMO_SMART_VERSION}.${urlExt}`
+  const downloadURL = `${MIHOMO_SMART_URL_PREFIX}/${MIHOMO_SMART_VERSION}/${name}-${MIHOMO_SMART_VERSION}.${urlExt}`
   const exeFile = `${name}${isWin ? '.exe' : ''}`
   const zipFile = `${name}-${MIHOMO_SMART_VERSION}.${urlExt}`
 

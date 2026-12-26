@@ -1,3 +1,14 @@
+> [!NOTE]
+> 这是 [Clash Party](https://github.com/mihomo-party-org/clash-party) 的修改版，与 [mihomo-frontends](https://github.com/liuran001/mihomo-frontends) 的手机模块、路由器插件配套使用。问题请提交到[本仓库](https://github.com/liuran001/clash-party/issues)，不要打扰原项目。
+>
+> - Smart 内核换成 [liuran001/mihomo](https://github.com/liuran001/mihomo)，默认启用；「指定版本」也从那里下载。
+> - 订阅地址可以直接填 GitHub 私有仓库，「授权令牌」直接填令牌，与手机、路由器共用一份配置。
+> - 预置「共用配置适配」覆写，去掉只对手机、路由器有意义的设置，可以停用或删除。
+> - 软件更新来自本仓库的 [Releases](https://github.com/liuran001/clash-party/releases)。
+>
+> 与原版使用同一个应用标识和数据目录，不能同时安装；装过原版的可以直接覆盖安装，订阅和设置会保留，内核需要在「内核设置」里自己切到 Smart。
+> 安装包没有开发者签名：Windows 提示时选「仍要运行」；macOS 需要在「系统设置 › 隐私与安全性」里允许打开。
+
 <h3 align="center">
   <img height='48px' src='./images/icon-white.png#gh-dark-mode-only'>
   <img height='48px' src='./images/icon-black.png#gh-light-mode-only'>

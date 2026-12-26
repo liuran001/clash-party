@@ -579,6 +579,8 @@ async function runTask() {
           throw err
         }
       }
+      // 下载源限流时立即重试多半还是失败
+      await new Promise((resolve) => setTimeout(resolve, 5000 * (i + 1)))
     }
   }
   return runTask()
